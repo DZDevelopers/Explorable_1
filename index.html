@@ -1,216 +1,42 @@
-
 <!DOCTYPE html>
+</style>
 <html>
   <head>
-    <title>Planet Jumping</title>
-
-    <style>
-      body {
-        font-family: Arial, sans-serif;
-      }
-
-      .scene {
-        position: relative;
-        width: 250px;
-        height: 320px;
-        overflow: hidden;
-        border-bottom: 8px solid var(--ground);
-      }
-
-      .scene.moon {
-        background: #150a46;
-        --ground: rgb(175, 175, 175);
-      }
-
-      .scene.mercury {
-        background: #777777;
-        --ground: #444444;
-      }
-
-      .scene.venus {
-        background: #e6b45c;
-        --ground: #a66b24;
-      }
-
-      .scene.earth {
-        background: #e8f3ff;
-        --ground: #43854b;
-      }
-
-      .scene.mars {
-        background: #ebac4d;
-        --ground: #da7b00;
-      }
-
-      .scene.jupiter {
-        background: #c99b72;
-        --ground: #8a583c;
-      }
-
-      .scene.saturn {
-        background: #e6d19a;
-        --ground: #a58a54;
-      }
-
-      .scene.uranus {
-        background: #a4e8ed;
-        --ground: #4babb7;
-      }
-
-      .scene.neptune {
-        background: #13caf8;
-        --ground: #013dad;
-      }
-
-      .jumpBar {
-        position: absolute;
-        bottom: 8px;
-        left: 50%;
-        width: 8px;
-        background: var(--ground);
-        transform: translateX(-50%);
-      }
-
-      .jumper {
-        position: absolute;
-        left: 50%;
-        font-size: 30px;
-        transform: translateX(-50%);
-        transition: bottom 0.3s;
-      }
-    </style>
+    <title>Gravity</title>
+    <link rel="stylesheet" href="style.css">
   </head>
-
   <body>
-    <h1>How high could you jump?</h1>
-
-    <label>Your jump height on Earth:</label>
-
-    <input
-      type="range"
-      id="size"
-      min="10"
-      max="1000"
-      value="40"
-    >
-
-    <p>
-      Earth jump:
-      <span id="sizeLabel">40</span> cm
-    </p>
-
-    <label>Choose a planet:</label>
-
-    <select id="planet">
-      <option value="moon">Moon</option>
-      <option value="mercury">Mercury</option>
-      <option value="venus">Venus</option>
-      <option value="earth">Earth</option>
-      <option value="mars">Mars</option>
-      <option value="jupiter">Jupiter</option>
-      <option value="saturn">Saturn</option>
-      <option value="uranus">Uranus</option>
-      <option value="neptune">Neptune</option>
-    </select>
-
-    <p>
-      Jump height:
-      <span id="height">2.42</span> meters
-    </p>
-
-    <p id="comparison"></p>
-
-    <h3>Your jump:</h3>
-
-    <div class="scene moon" id="scene">
-      <div class="jumpBar" id="jumpBar"></div>
-      <div class="jumper" id="jumper">🧍</div>
+    <h2 class="center-text">Welcome To</h2>
+    <h1 class="center-text">How High Could You Jump On Different Planets</h1>
+    <p class="center-text">play time: 5 min</p>
+    <h4 class="center-text">We'll start playing with simulations soon, but first let's take a look at how gravity even work.</h4>
+    <div class="container">
+      <button>Let's Begin!</button>
     </div>
 
-    <p>
-      <small>
-        Illustration scale adjusts automatically to keep your jump visible.
-      </small>
-    </p>
+   ##section 2
+   <p>gravity is a universal, invisible attractive force that pulls any two objects with mass toward each other.
+    The strength of this pull depends on two simple factors: mass and distance.
+     The more massive the objects are, the stronger their gravitational attraction becomes
+     which is why Earth pulls you down much harder than a nearby pebble does.
+     and since our jumping will be done from the surface we can ingore the distence part.
+    Let me ask you  how much further do you think you can jump on than in relation to the earth?</p>
+    10%~250% options
+    button lets find out
 
-    <script>
-      const slider = document.getElementById("size");
-      const sizeLabel = document.getElementById("sizeLabel");
-      const planet = document.getElementById("planet");
-      const height = document.getElementById("height");
-      const jumpBar = document.getElementById("jumpBar");
-      const jumper = document.getElementById("jumper");
-      const comparison = document.getElementById("comparison");
-      const scene = document.getElementById("scene");
+    ##section 3
+    Before we start exploring other planets, I have a small challenge for you.
+  Get up, find a clear space, and jump as high as you comfortably can!
+  Try to record how high you jumped. Keep that number in mind because we'll need it later.
+  Ready? Let's explore!
 
-      const gravity = {
-        moon: 1.62,
-        mercury: 3.7,
-        venus: 8.87,
-        earth: 9.81,
-        mars: 3.71,
-        jupiter: 24.79,
-        saturn: 10.44,
-        uranus: 8.69,
-        neptune: 11.15
-      };
+  ##section 4
+  You just jumped on Earth, where gravity constantly pulls you back towards the ground.
+  But what would happen if you tried that same jump on the Moon?
+  Would you jump twice as high? Five times? Maybe even higher?
+  Let me ask you  how much further do you think you can jump on than in relation to the earth?
+    10%~250% options
+  Let's find out.
 
-      const references = [
-        { name: "a smartphone", height: 0.15 },
-        { name: "a water bottle", height: 0.25 },
-        { name: "a chair seat", height: 0.45 },
-        { name: "a desk", height: 0.75 },
-        { name: "an adult", height: 1.7 },
-        { name: "a doorway", height: 2 },
-        { name: "a basketball hoop", height: 3.05 },
-        { name: "a two-storey building", height: 6 }
-      ];
-
-      function update() {
-        const earthHeight = Number(slider.value) / 100;
-        const selectedGravity = gravity[planet.value];
-
-        // Calculate the jump height using gravity.
-        const jumpHeight =
-          earthHeight * 9.81 / selectedGravity;
-
-        sizeLabel.textContent = slider.value;
-        height.textContent = jumpHeight.toFixed(2);
-
-        // Change the scene according to the selected planet.
-        scene.className = "scene " + planet.value;
-
-        // Find the closest familiar object.
-        const tallestReference = references[references.length - 1];
-
-        if (jumpHeight > tallestReference.height) {
-          comparison.textContent =
-            "That's taller than a two-storey building!";
-        } else {
-          const closest = references.reduce((best, item) => {
-            return Math.abs(item.height - jumpHeight) <
-                   Math.abs(best.height - jumpHeight)
-              ? item
-              : best;
-          });
-
-          comparison.textContent =
-            "That's roughly the height of " + closest.name + "!";
-        }
-
-        // Automatically scale the illustration to fit the scene.
-        const maxVisualHeight = 270;
-        const scale = maxVisualHeight / Math.max(6.5, jumpHeight);
-        const visualHeight = jumpHeight * scale;
-
-        jumpBar.style.height = visualHeight + "px";
-        jumper.style.bottom = (8 + visualHeight) + "px";
-      }
-
-      slider.addEventListener("input", update);
-      planet.addEventListener("change", update);
-
-      update();
-    </script>
   </body>
 </html>
