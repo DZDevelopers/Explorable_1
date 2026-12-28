@@ -1,10 +1,155 @@
-.center-text 
-{
-    text-align: center;
+/* colors */
+:root {
+  --background: #ffffff;
+  --text: #171b4d;
+  --sky: #2b2f8f;
+  --yellow: #ffd23f;
+  --green: #00fd37;
 }
-.container {
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #12143a;
+    --text: #eef0ff;
+    --sky: #262a78;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 18px/1.55 "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+main {
+  max-width: 620px;
+  margin: auto;
+  padding: 24px 20px 48px;
+}
+
+section {
+  display: none;
+}
+
+section.active {
+  display: block;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 10vw, 4rem);
+  line-height: 1;
+  margin: 8vh 0 24px;
+}
+
+h2 {
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  margin-top: 12px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 40px;
+  background: var(--yellow);
+  color: #171b4d;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#back {
+  padding-left: 0;
+  background: none;
+  color: var(--text);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+label {
+  display: block;
+  margin: 14px 0;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--orange);
+}
+
+input[type="number"],
+select {
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--text);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--text);
+}
+
+input[type="number"] {
+  width: 110px;
+}
+
+progress {
+  width: 100%;
+  height: 6px;
+  accent-color: var(--orange);
+}
+
+/* jumping area */
+.stage {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100px;
+  gap: 6px;
+  margin: 18px 0;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--sky);
+  color: white;
+}
+
+.lane {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.air {
+  position: relative;
+  height: 260px;
+  margin-bottom: 8px;
+  border-bottom: 4px solid var(--yellow);
+}
+
+.air img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 50px;
+  transform: translateX(-50%);
+}
+
+.note {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.center {
+  text-align: center;
 }

@@ -1,40 +1,117 @@
-<!DOCTYPE html>
-</style>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <title>Gravity</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How High Could You Jump On Different Planets</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <!-- note from aymen: the links under this zere taken from "https://katex.org/docs/browser" so search more on them if you want -->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.css" integrity="sha384-nlzWi9YwcXO4IOKWHnKc+U6Uh754Ql8KWUBUwJPgFpqCR0ChfpE448iLCZAkLg3z" crossorigin="anonymous">
+    <!-- The loading of KaTeX is deferred to speed up page rendering -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/katex.min.js" integrity="sha384-thazbaCpP+I6tVPDyFZFqjnu9Pqd1h2QBusTc8yYsmRgA5X1x4igiZRq5vt5BxU5" crossorigin="anonymous"></script>
+    <!-- To automatically render math in text elements, include the auto-render extension: -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.4/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.body);"></script>
   </head>
-  <body>
-    <h2 class="center-text">Welcome To</h2>
-    <h1 class="center-text">How High Could You Jump On Different Planets</h1>
-    <p class="center-text">play time: 5 min</p>
-    <h4 class="center-text">We'll start playing with simulations soon, but first let's take a look at how gravity even work.</h4>
-    <div class="container">
-      <button>Let's Begin!</button>
-    </div>
+<body>
+  <main>
+    <progress id="progress" max="7" value="1" aria-label="Progress"></progress>
 
-   ##section 2
-   <p>Gravity is an invisible force that attracts objects with mass towards each other.
-     The more massive an object is, the stronger its gravitational pull.
-      But the distance between objects matters too. That's why different planets have different surface gravity.
-    Let me ask you  how much further do you think you can jump on than in relation to the earth?</p>
-    10%~250% options
-    button lets find out
+    <!-- Slide 1. welcome -->
+    <section>
+      <h1>How High Could You Jump On Different Planets</h1>
+      <p>Welcome! Play time: 5 min.</p>
+      <p>We’ll start playing with simulations soon, but first let’s take a look at how gravity even works.</p>
+      <div class="center"> 
+        <button class="next">Let’s begin!</button>
+      </div>
+      <p>Style Inspired by https://galgreen.com/TaxiCabProblem</p>
+      
+    </section>
 
-    ##section 3
-    Before we start exploring other planets, I have a small challenge for you.
-  Get up, find a clear space, and jump as high as you comfortably can!
-  Try to record how high you jumped. Keep that number in mind because we'll need it later.
-  Ready? Let's explore!
+    <!-- Slide 2. gravity -->
+    <section>
+      <h2>What is gravity?</h2>
+      <p>Gravity is an invisible force that pulls any two objects with mass toward each other. It is what keeps your feet firmly on the ground and holds the planets in orbit around the Sun. The strength of this pull depends on two main things: mass and distance. The more massive an object is, the stronger its gravitational pull will be which is why Earth pulls on you much harder than the moon does. Distance also plays a huge role; the farther away you move from an object's center, the weaker its grip becomes. A very smart guy called Isaac Newton figured out all of this really long ago after an apple fell on his head</p>
+      <p>Build a planet and watch what happens to a jump.</p>
+      <label>Mass: <b id="mass-value"></b> × Earth
+        <input id="mass" type="range" min="0.2" max="5" step="0.1" value="1">
+      </label>
+      <label>Size (radius): <b id="size-value"></b> × Earth
+        <input id="size" type="range" min="0.5" max="2" step="0.1" value="1">
+      </label>
+      <p>Surface gravity: <b id="gravity-value"></b> × Earth’s</p>
+      <div class="stage" id="gravity-stage"></div>
+      <div class="challenges">
+        <p><strong>Try these before moving on:</strong></p>
+        <ul>
+          <li>Make a planet with <strong>0.5× mass</strong> that still has <strong>stronger gravity than Earth</strong>.</li>
+          <li>Make a planet with <strong>3× mass</strong> that has <strong>weaker gravity than Earth</strong>.</li>
+          <li>Dial in Mars’s gravity: <strong>0.38× Earth’s</strong>.</li>
+        </ul>
+      </div>
+      <button class="next">Next</button>
+    </section>
 
-  ##section 4
-  You just jumped on Earth, where gravity constantly pulls you back towards the ground.
-  But what would happen if you tried that same jump on the Moon?
-  Would you jump twice as high? Five times? Maybe even higher?
-  Let me ask you  how much further do you think you can jump on than in relation to the earth?
-    10%~250% options
-  Let's find out.
+    <!-- Slide 3. the real life jump -->
+    <section>
+      <h2>A small challenge</h2>
+      <p>Before we explore other planets: stand side-on to a wall and reach up. Note where your fingertips touch. Now jump as high as you comfortably can and touch the wall again. Clear some space and check the ceiling first.</p>
+      <label>The gap between the two marks:
+        <input class="jump-input" type="number" min="5" max="150" value="40"> cm
+      </label>
+      <p class="note">Can’t jump right now? Keep 40 cm as an example.</p>
+      <button class="next">Ready? Let’s explore!</button>
+    </section>
 
-  </body>
+    <!-- Slide 4. guess -->
+    <section>
+      <h2>Now try the Moon</h2>
+      <p>You just jumped on Earth, where gravity constantly pulls you back down. How many times higher do you think that same jump would take you on the Moon?</p>
+      <label><b id="guess-value"></b>
+        <input id="guess" type="range" min="1" max="10" value="3">
+      </label>
+      <button class="next">Lock in my guess</button>
+    </section>
+
+    <!-- Slide 5. answer -->
+    <section>
+      <h2 id="verdict"></h2>
+      <div class="stage" id="moon-stage"></div>
+      <p>The Moon has only about 1/81 of Earth’s mass. But it’s also smaller, so you’re standing closer to its center, which claws some gravity back. The result is about 1/6 of Earth’s pull.</p>
+      <details>
+        <summary>Show me why</summary>
+        <p>\( F = G \frac{m_1 m_2}{r^2} \) The Moon’s radius is about 0.27 of Earth’s, so \( \frac{\frac{1}{81}}{0.27^2} = 1/6 \)</p>
+      </details>
+      <button class="next">Next</button>
+    </section>
+
+    <!-- Slide 6. your own moon jump -->
+    <section>
+      <h2>Your Moon jump</h2>
+      <p id="my-jump"></p>
+      <div class="stage" id="mine-stage"></div>
+      <p class="note">This assumes you push off just as hard, with no heavy spacesuit.</p>
+      <button class="next">Pick a planet</button>
+    </section>
+
+    <!-- Slide 7. all the planets -->
+    <section>
+      <h2>Jump anywhere</h2>
+      <label>Your Earth jump:
+        <input class="jump-input" type="number" min="5" max="150" value="40"> cm
+      </label>
+      <label>Destination: <select id="planet"></select></label>
+      <div class="stage" id="planet-stage"></div>
+      <p id="result" aria-live="polite"></p>
+      <p class="note" id="gas-note"></p>
+      <button id="restart">Start over</button>
+    </section>
+    <button id="back">Back</button>
+  </main>
+
+  <script src="script.js"></script>
+</body>
 </html>
